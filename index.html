@@ -85,7 +85,7 @@
 
               <section class="link-section" aria-labelledby="contact-heading">
                 <h2 id="contact-heading">Contact &amp; Support</h2>
-                <a class="button button-contact" href="mailto:nxs8739@ull.net"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="">Email Me</a>
+                <a class="button button-contact" href="#contact-heading" id="email-link" data-email="ee80969dd6d9ddd7ae9b8282c0808b9a"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="">Email Me</a>
                 <a class="button button-coffee" href="https://buymeacoffee.com/nxs8739" target="_blank" rel="noopener noreferrer"><img class="icon" aria-hidden="true" src="images/icons/buy-me-a-coffee.svg" alt="">Buy Me a Coffee</a>
               </section>
 
@@ -99,6 +99,20 @@
 
     </div>
   </div>
+
+  <script>
+    // Decode the obfuscated email only when the contact link is activated.
+    document.getElementById('email-link').addEventListener('click', function (event) {
+      event.preventDefault();
+      const encoded = this.dataset.email;
+      const key = parseInt(encoded.slice(0, 2), 16);
+      let address = '';
+      for (let i = 2; i < encoded.length; i += 2) {
+        address += String.fromCharCode(parseInt(encoded.slice(i, i + 2), 16) ^ key);
+      }
+      window.location.href = 'mailto:' + address;
+    });
+  </script>
 
 </body>
 
